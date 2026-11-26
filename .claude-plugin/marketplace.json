@@ -1,0 +1,50 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "justmimir",
+  "metadata": {
+    "description": "Work with your Mimir notes from an AI agent: study what you wrote (quiz, explain it back, review), search and read your notes, and add to them in Mimir's own format."
+  },
+  "owner": {
+    "name": "Mimir",
+    "url": "https://justmimir.com"
+  },
+  "plugins": [
+    {
+      "name": "mimir",
+      "description": "Work with your Mimir notes from an AI agent: study what you wrote (quiz, explain it back, review), search and read your notes, and add to them in Mimir's own format.",
+      "version": "2026.11.260804",
+      "author": {
+        "name": "Mimir",
+        "url": "https://justmimir.com"
+      },
+      "source": "./plugins/mimir",
+      "category": "productivity",
+      "homepage": "https://docs.justmimir.com/resources/llm-skills",
+      "tags": [
+        "notes",
+        "learning",
+        "study",
+        "outliner",
+        "journal"
+      ]
+    },
+    {
+      "name": "mimir-widget",
+      "description": "Build your own Mimir embed: a small tool that runs inside a bullet, such as a countdown or a timer, hosted on Cloudflare Pages or anywhere else.",
+      "version": "2026.11.260804",
+      "author": {
+        "name": "Mimir",
+        "url": "https://justmimir.com"
+      },
+      "source": "./plugins/mimir-widget",
+      "category": "productivity",
+      "homepage": "https://docs.justmimir.com/resources/llm-skills/building-your-own-embed",
+      "tags": [
+        "notes",
+        "embed",
+        "widget",
+        "oembed"
+      ]
+    }
+  ]
+}

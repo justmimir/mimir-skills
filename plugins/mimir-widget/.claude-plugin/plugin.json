@@ -1,0 +1,12 @@
+{
+  "name": "mimir-widget",
+  "description": "Build your own Mimir embed: a small tool that runs inside a bullet, such as a countdown or a timer, hosted on Cloudflare Pages or anywhere else.",
+  "version": "2026.11.260804",
+  "author": {
+    "name": "Mimir",
+    "url": "https://justmimir.com"
+  },
+  "homepage": "https://docs.justmimir.com/resources/llm-skills/building-your-own-embed",
+  "repository": "https://github.com/justmimir/mimir-skills",
+  "skills": "./skills/"
+}

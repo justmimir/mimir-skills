@@ -1,0 +1,12 @@
+{
+  "name": "mimir",
+  "description": "Work with your Mimir notes from an AI agent: study what you wrote (quiz, explain it back, review), search and read your notes, and add to them in Mimir's own format.",
+  "version": "2026.11.260804",
+  "author": {
+    "name": "Mimir",
+    "url": "https://justmimir.com"
+  },
+  "homepage": "https://docs.justmimir.com/resources/llm-skills",
+  "repository": "https://github.com/justmimir/mimir-skills",
+  "skills": "./skills/"
+}
