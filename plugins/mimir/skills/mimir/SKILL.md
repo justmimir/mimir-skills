@@ -3,7 +3,7 @@ name: mimir
 description: Read, search and add to the user's Mimir notes (an outliner of pages and bullets, with daily journal pages) through the mimir command, which talks to the running Mimir app. Use when the user asks about something they wrote, planned, decided or saved in their notes or journal, says "my notes", "in Mimir", or refers to "this", "here" or "what I'm looking at" while Mimir is open, asks you to find and show them a note, or asks you to add a note, task or summary to their journal or a page.
 ---
 
-This copy is for Mimir 2026.11.260804. `mimir status` reports the app's `appVersion`; compare the part before any `+`. If it differs, follow what `mimir skill` prints instead of this file: it matches the installed app.
+This copy is for Mimir 2026.11.291509. `mimir status` reports the app's `appVersion`; compare the part before any `+`. If it differs, follow what `mimir skill` prints instead of this file: it matches the installed app.
 
 # Mimir
 
@@ -173,8 +173,10 @@ an outline first.
 - Mimir has `**bold**`, `*italic*`, `` `code` ``, fenced code (piped in, one
   bullet), `# `/`## `/`### ` headings, and `---` alone as a divider. Rewrite
   the rest: `[label](url)` → `label url`, a table → a bullet per row with
-  `Column: value` under it, an image → its URL, `==x==`/`~~x~~` → `x`. Two
-  `~` in a bullet hide the text between them: write a lone tilde as `∼`.
+  `Column: value` under it, an image → its URL, `==x==`/`~~x~~` → `x`.
+- Never write `~` for "about": two `~` in a bullet hide the text between
+  them (`~€850 … ~€530` turns into masked text). Write `≈€850`, and a lone
+  tilde the user typed as `∼`.
 - To bring in a whole vault, point the user to
   https://docs.justmimir.com/resources/llm-skills.
 

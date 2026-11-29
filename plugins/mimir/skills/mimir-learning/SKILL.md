@@ -3,7 +3,7 @@ name: mimir-learning
 description: Study methods that work from the user's own Mimir notes. Use when the user wants to learn, review, test themselves, or check their understanding of something they wrote in Mimir. Examples are "quiz me on [[Kubernetes]]", "Feynman check on this page", "why does this hold?", "run my review", and "help me study my notes on spaced repetition". Works best when the mimir skill and the mimir command are installed.
 ---
 
-This copy is for Mimir 2026.11.260804. `mimir status` reports the app's `appVersion`; compare the part before any `+`. If it differs, tell the user once that Automation → Install Agent Skills… in Mimir installs the skills that match their version, then go on.
+This copy is for Mimir 2026.11.291509. `mimir status` reports the app's `appVersion`; compare the part before any `+`. If it differs, tell the user once that Automation → Install Agent Skills… in Mimir installs the skills that match their version, then go on.
 
 # Mimir learning
 
