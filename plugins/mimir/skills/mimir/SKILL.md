@@ -3,7 +3,7 @@ name: mimir
 description: Read, search and add to the user's Mimir notes (an outliner of pages and bullets, with daily journal pages) through the mimir command, which talks to the running Mimir app. Use when the user asks about something they wrote, planned, decided or saved in their notes or journal, says "my notes", "in Mimir", or refers to "this", "here" or "what I'm looking at" while Mimir is open, asks you to find and show them a note, or asks you to add a note, task or summary to their journal or a page.
 ---
 
-This copy is for Mimir 2026.11.291509. `mimir status` reports the app's `appVersion`; compare the part before any `+`. If it differs, follow what `mimir skill` prints instead of this file: it matches the installed app.
+This copy is for Mimir 2026.12.131338. `mimir status` reports the app's `appVersion`; compare the part before any `+`. If it differs, follow what `mimir skill` prints instead of this file: it matches the installed app.
 
 # Mimir
 
