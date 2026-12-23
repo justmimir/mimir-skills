@@ -3,15 +3,14 @@ name: mimir
 description: Read, search and add to the user's Mimir notes (an outliner of pages and bullets, with daily journal pages) through the mimir command, which talks to the running Mimir app. Use when the user asks about something they wrote, planned, decided or saved in their notes or journal, says "my notes", "in Mimir", or refers to "this", "here" or "what I'm looking at" while Mimir is open, asks you to find and show them a note, or asks you to add a note, task or summary to their journal or a page.
 ---
 
-This copy is for Mimir 2026.12.131338. `mimir status` reports the app's `appVersion`; compare the part before any `+`. If it differs, follow what `mimir skill` prints instead of this file: it matches the installed app.
+This copy is for Mimir 2026.12.230956. `mimir status` reports the app's `appVersion`; compare the part before any `+`. If it differs, follow what `mimir skill` prints instead of this file: it matches the installed app.
 
 # Mimir
 
 `mimir` reads the user's notes from the running Mimir app, and adds bullets
-to them. You do the
-thinking: write the queries, run several searches, read what comes back,
-and draw the conclusion. The tool never ranks for a final answer and never
-summarises.
+to them. You do the thinking: write the queries, run several searches, read
+what comes back, and draw the conclusion. The tool never ranks for a final
+answer and never summarises.
 
 Output is JSON when piped (as in your shell). Check the exit code first,
 then parse. Every result carries `today` (the user's local date) and `tz`.
@@ -38,9 +37,8 @@ then parse. Every result carries `today` (the user's local date) and `tz`.
 - `--limit N` (default 10, max 50), `--page "Title"` to search one page,
   `--cursor` with a response's `next` for more.
 - `mimir pages` lists titles, newest first, each with its bullet count
-  (`blocks`; `--journal` for date pages).
+  (`blocks`; `--journal` for date pages). Cheap orientation in a new vault.
 - A day's notes are its journal page, titled `YYYY-MM-DD`. For "yesterday", take `today` from `mimir status` and read the page: `mimir read 2026-10-14`. `@date(...)` in a search needs a written-out date (`@date(2026-10-14)`, `@date(>2026-09)`), never words like `today`.
-  Cheap orientation when you don't know the vault.
 
 ## Reading before concluding
 
@@ -133,8 +131,6 @@ Write only when the user asks you to put something in Mimir.
   (the bullet stays text), no `style`/`classDef` lines (ignored: Mimir
   colours every diagram), no links or images. If the source has a mistake
   the user sees the text with the error named, so keep it plain and valid.
-  Search and export carry the source, and a published page shows the source,
-  not the drawing.
 - Text is plain Mimir text (see "Writing it the Mimir way" below). Keep
   bullets short, the way the user writes them.
 - Never create pages: `--page` must already exist (`page_not_found`
@@ -158,6 +154,12 @@ Write only when the user asks you to put something in Mimir.
   come with a reason: tell the user.
 - Say what you wrote and where (the `ref` and page from the reply).
 
+## Exporting
+
+Only when the user asks: `mimir export <folder>` writes all notes as Markdown
+into a new dated folder there (`--format outline` keeps the bullets). The
+files hold secrets unmasked: never open them. Don't schedule exports yourself.
+
 ## Writing it the Mimir way
 
 To put meeting notes, a summary or text from elsewhere into Mimir, make it
@@ -177,12 +179,13 @@ an outline first.
 - Never write `~` for "about": two `~` in a bullet hide the text between
   them (`~€850 … ~€530` turns into masked text). Write `≈€850`, and a lone
   tilde the user typed as `∼`.
-- To bring in a whole vault, point the user to
-  https://docs.justmimir.com/resources/llm-skills.
+- To bring in a whole vault: https://docs.justmimir.com/resources/llm-skills.
+
 
 ## Exit codes
 
-Branch on the exit code and `error.code`, never on the message text.
+Errors are `{"error":{"code","message","hint"}}`; `hint` is often the next
+command. Branch on the exit code and `error.code`, never on the message.
 
 | Exit | Meaning | What to do |
 |---|---|---|
@@ -191,11 +194,8 @@ Branch on the exit code and `error.code`, never on the message text.
 | 2 | `app_unreachable` | Tell the user to open Mimir / turn access on. Don't retry. |
 | 2 | `timeout` | Try once more; then tell the user. |
 | 2 | `protocol_mismatch` | The tool and app versions differ. Tell the user. |
-| 4 | `page_not_found`, `block_not_found`, `ambiguous_ref` | Check `hint`; `mimir pages` or a longer ref. |
-| 5 | `internal` | Tell the user Mimir hit an error. |
+| 4 | `page_not_found`, `block_not_found`, `ambiguous_ref`, `folder_not_found` | Check `hint`; `mimir pages` or a longer ref. Never create a folder. |
+| 5 | `internal`, `export_failed` | Tell the user Mimir hit an error, or couldn't write the export. |
 | 6 | `not_agent_block` | The user's bullet. Don't work around it; tell the user. |
 | 6 | `changed_since_read` | Read the bullet again, then decide. |
 | 6 | `stopped_by_user` | The user pressed Stop. Stop and tell them. |
-
-Errors come as `{"error":{"code","message","hint"}}`; `hint` is often a
-command to run next.

@@ -10,7 +10,7 @@ through the `mimir` command on your Mac.
 | `mimir` | Searches and reads your notes, and adds bullets in Mimir's own format. The study skill relies on it. |
 | `mimir-widget` | Builds your own embed: a small tool that runs inside a bullet, such as a countdown or a timer. |
 
-These are the skills for Mimir 2026.12.131338.
+These are the skills for Mimir 2026.12.230956.
 
 ## Installing
 

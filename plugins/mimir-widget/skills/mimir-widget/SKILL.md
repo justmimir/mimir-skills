@@ -165,8 +165,8 @@ Recommended tokens, so the card sits naturally in Mimir:
 | Token | Light | Dark |
 |---|---|---|
 | Font | `-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif`, 16px / 1.6 | same |
-| Background | `#fdfdfe` | `#1a1a1c` |
-| Ink | `#1b1b1b` | `#dcdcde` |
+| Background | `#fdfdfe` | `#14161a` |
+| Ink | `#1b1b1b` | `#dbdde1` |
 | Muted ink | `#5d5d5f` | `#98989d` |
 | Accent | `#006fdc` | `#409cff` |
 | Hairline | `hsla(0,0%,0%,.12)` | `hsla(0,0%,100%,.11)` |
@@ -324,7 +324,7 @@ which blocks the embed; remove it on widget routes only):
   <style>
     :root { --bg:#fdfdfe; --ink:#1b1b1b; --muted:#5d5d5f; --accent:#006fdc; --hairline:hsla(0,0%,0%,.12); }
     @media (prefers-color-scheme: dark) {
-      :root { --bg:#1a1a1c; --ink:#dcdcde; --muted:#98989d; --accent:#409cff; --hairline:hsla(0,0%,100%,.11); }
+      :root { --bg:#14161a; --ink:#dbdde1; --muted:#98989d; --accent:#409cff; --hairline:hsla(0,0%,100%,.11); }
     }
     * { box-sizing: border-box; }
     html, body { margin: 0; height: 100%; }
